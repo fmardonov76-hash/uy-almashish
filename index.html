@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uy Almashish — Bosh sahifa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Bosh sahifa</a></li>
+        <li><a href="about.html">Biz haqimizda</a></li>
+        <li><a href="service.html">Servis xizmatlari</a></li>
+        <li><a href="contact.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <h1>Uy Almashish Xizmati</h1>
+    <p>Shaharlar bo'ylab xavfsiz va qulay uy almashish imkoniyati!</p>
+  </div>
+
+  <section id="listings">
+    <h2>Mavjud Uylar</h2>
+
+    <!-- Uy 1 -->
+    <div class="house">
+      <div class="slider-container">
+        <div class="slider" id="slider1">
+          <img src="images/uy1.jpg" alt="Toshkentdagi uy - 1-rasm">
+          <img src="images/uy2.jpg" alt="Toshkentdagi uy - 2-rasm">
+          <img src="images/uy3.jpg" alt="Toshkentdagi uy - 3-rasm">
+        </div>
+        <button class="prev" onclick="changeSlide('slider1', -1)" aria-label="Oldingi rasm">&#10094;</button>
+        <button class="next" onclick="changeSlide('slider1', 1)" aria-label="Keyingi rasm">&#10095;</button>
+        <div class="slide-dots" id="dots-slider1">
+          <span class="dot active" onclick="goToSlide('slider1', 0)"></span>
+          <span class="dot" onclick="goToSlide('slider1', 1)"></span>
+          <span class="dot" onclick="goToSlide('slider1', 2)"></span>
+        </div>
+      </div>
+
+      <div class="info">
+        <h3>Toshkentdagi uy</h3>
+        <p>2 xonali, qulay sharoitlar. Markaziy joylashuv, barcha qulayliklar mavjud.</p>
+        <a href="tel:+998901234567" class="phone">📞 +998 90 123 45 67</a>
+      </div>
+
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d95972.12345678!2d69.2401!3d41.2995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0cc379e9c3%3A0xa5a9323b4aa5cb98!2sTashkent!5e0!3m2!1suz!2suz!4v1700000000000"
+          allowfullscreen
+          loading="lazy"
+          title="Toshkent xaritasi">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Uy 2 -->
+    <div class="house">
+      <div class="slider-container">
+        <div class="slider" id="slider2">
+          <img src="images/uy4.jpg" alt="Samarqanddagi uy - 1-rasm">
+          <img src="images/uy5.jpg" alt="Samarqanddagi uy - 2-rasm">
+        </div>
+        <button class="prev" onclick="changeSlide('slider2', -1)" aria-label="Oldingi rasm">&#10094;</button>
+        <button class="next" onclick="changeSlide('slider2', 1)" aria-label="Keyingi rasm">&#10095;</button>
+        <div class="slide-dots" id="dots-slider2">
+          <span class="dot active" onclick="goToSlide('slider2', 0)"></span>
+          <span class="dot" onclick="goToSlide('slider2', 1)"></span>
+        </div>
+      </div>
+
+      <div class="info">
+        <h3>Samarqanddagi uy</h3>
+        <p>3 xonali, keng hovli bilan. Tarixiy markazga yaqin, tinch muhit.</p>
+        <a href="tel:+998909876543" class="phone">📞 +998 90 987 65 43</a>
+      </div>
+
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96000!2d66.9597!3d39.6542!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4d19772409d559%3A0x674e1e30c01781a3!2sSamarkand!5e0!3m2!1suz!2suz!4v1700000000001"
+          allowfullscreen
+          loading="lazy"
+          title="Samarqand xaritasi">
+        </iframe>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <p>📞 Telefon: <a href="tel:+998995621152">+998 99 562 11 52</a></p>
+      <p>✉️ Email: <a href="mailto:farruxmardonov496@gmail.com">farruxmardonov496@gmail.com</a></p>
+      <p style="margin-top:14px; opacity:0.6; font-size:13px;">© 2025 Uy Almashish Xizmati. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Slider holati
+    const sliderState = {};
+
+    function initSlider(sliderId) {
+      const slider = document.getElementById(sliderId);
+      const count = slider.querySelectorAll('img').length;
+      sliderState[sliderId] = { current: 0, total: count };
+    }
+
+    function updateSlider(sliderId) {
+      const state = sliderState[sliderId];
+      const slider = document.getElementById(sliderId);
+      const imgWidth = slider.parentElement.offsetWidth;
+      slider.style.transform = `translateX(-${state.current * imgWidth}px)`;
+
+      // Dotlarni yangilash
+      const dots = document.querySelectorAll(`#dots-${sliderId} .dot`);
+      dots.forEach((d, i) => d.classList.toggle('active', i === state.current));
+    }
+
+    function changeSlide(sliderId, direction) {
+      const state = sliderState[sliderId];
+      state.current = (state.current + direction + state.total) % state.total;
+      updateSlider(sliderId);
+    }
+
+    function goToSlide(sliderId, index) {
+      sliderState[sliderId].current = index;
+      updateSlider(sliderId);
+    }
+
+    // Barcha slayderlarni ishga tushirish
+    document.addEventListener('DOMContentLoaded', () => {
+      ['slider1', 'slider2'].forEach(id => {
+        if (document.getElementById(id)) initSlider(id);
+      });
+
+      // Avtomatik almashinish
+      setInterval(() => {
+        Object.keys(sliderState).forEach(id => changeSlide(id, 1));
+      }, 4000);
+
+      // Oyna o'lchami o'zgarganda qayta hisoblash
+      window.addEventListener('resize', () => {
+        Object.keys(sliderState).forEach(id => updateSlider(id));
+      });
+    });
+  </script>
+
+</body>
+</html>

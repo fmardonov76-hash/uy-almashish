@@ -1,0 +1,14 @@
+{
+  "name": "uy-almashish",
+  "version": "1.0.0",
+  "description": "Uy Almashish web sayti — Node.js server bilan",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "nodemailer": "^8.0.1"
+  }
+}

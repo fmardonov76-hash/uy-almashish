@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uy Almashish — Servis xizmatlari</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="about.html">Biz haqimizda</a></li>
+        <li><a href="service.html" class="active">Servis xizmatlari</a></li>
+        <li><a href="contact.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="search-wrapper">
+    <div class="search-box">
+      <button aria-label="Qidirish">🔍</button>
+      <input
+        type="text"
+        id="search"
+        placeholder="Shahar nomini kiriting..."
+        oninput="searchHouses()"
+        autocomplete="off"
+      >
+    </div>
+  </div>
+
+  <div class="page-hero">
+    <h1>Servis Xizmatlari</h1>
+    <p>Barcha mavjud uylar va xizmatlarimiz bilan tanishing</p>
+  </div>
+
+  <section>
+    <h2>Mavjud Uylar</h2>
+
+    <div class="service-house" data-city="toshkent">
+      <span class="city-badge">Toshkent</span>
+      <div class="info-flex">
+        <h3>Toshkentdagi uy</h3>
+        <p>2 xonali, qulay sharoitlar. Markaziy joylashuv.</p>
+        <a href="tel:+998901234567" class="phone" style="margin-top:8px; display:inline-flex; align-items:center; gap:6px; background:#f0faf8; color:#0d6b5e; font-weight:600; font-size:14px; padding:6px 12px; border-radius:30px; border:1px solid #b2ddd7;">
+          📞 +998 90 123 45 67
+        </a>
+      </div>
+    </div>
+
+    <div class="service-house" data-city="samarqand">
+      <span class="city-badge">Samarqand</span>
+      <div class="info-flex">
+        <h3>Samarqanddagi uy</h3>
+        <p>3 xonali, hovli bilan. Tinch va qulay muhit.</p>
+        <a href="tel:+998909876543" class="phone" style="margin-top:8px; display:inline-flex; align-items:center; gap:6px; background:#f0faf8; color:#0d6b5e; font-weight:600; font-size:14px; padding:6px 12px; border-radius:30px; border:1px solid #b2ddd7;">
+          📞 +998 90 987 65 43
+        </a>
+      </div>
+    </div>
+
+    <div class="service-house" data-city="buxoro">
+      <span class="city-badge">Buxoro</span>
+      <div class="info-flex">
+        <h3>Buxorodagi uy</h3>
+        <p>4 xonali, keng va yoritilgan. Tarixiy muhitda.</p>
+        <a href="tel:+998995621152" class="phone" style="margin-top:8px; display:inline-flex; align-items:center; gap:6px; background:#f0faf8; color:#0d6b5e; font-weight:600; font-size:14px; padding:6px 12px; border-radius:30px; border:1px solid #b2ddd7;">
+          📞 +998 99 562 11 52
+        </a>
+      </div>
+    </div>
+
+    <div class="no-results" id="noResults">
+      🔍 Bunday shahar topilmadi. Boshqa shahar nomi kiriting.
+    </div>
+  </section>
+
+  <!-- Sharhlar -->
+  <div class="container">
+    <div class="reviews">
+      <h2>Foydalanuvchi sharhlari</h2>
+
+      <div class="review-item">
+        <div class="review-avatar">A</div>
+        <div class="review-body">
+          <div class="stars">★★★★★</div>
+          <strong>Ali Yusupov</strong>
+          <p>Juda yaxshi xizmat! Toshkentdan Samarqandga uy almashuvni tez va oson hal qildim.</p>
+        </div>
+      </div>
+
+      <div class="review-item">
+        <div class="review-avatar">O</div>
+        <div class="review-body">
+          <div class="stars">★★★★☆</div>
+          <strong>Olim Rahimov</strong>
+          <p>Uy topish juda oson bo'ldi. Xodimlar juda samimiy va yordam berdi.</p>
+        </div>
+      </div>
+
+      <div class="review-item">
+        <div class="review-avatar">Z</div>
+        <div class="review-body">
+          <div class="stars">★★★★★</div>
+          <strong>Zulfiya Nazarova</strong>
+          <p>Ishonchli platforma! Uy ma'lumotlari to'g'ri va rasmlar haqiqiy.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <p>📞 Telefon: <a href="tel:+998995621152">+998 99 562 11 52</a></p>
+      <p>✉️ Email: <a href="mailto:farruxmardonov496@gmail.com">farruxmardonov496@gmail.com</a></p>
+      <p style="margin-top:14px; opacity:0.6; font-size:13px;">© 2025 Uy Almashish Xizmati. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script>
+    function searchHouses() {
+      const input = document.getElementById('search').value.toLowerCase().trim();
+      const houses = document.querySelectorAll('.service-house');
+      let found = 0;
+
+      houses.forEach(house => {
+        const city = house.getAttribute('data-city').toLowerCase();
+        const match = city.includes(input) || input === '';
+        house.style.display = match ? 'flex' : 'none';
+        if (match) found++;
+      });
+
+      document.getElementById('noResults').style.display = found === 0 ? 'block' : 'none';
+    }
+  </script>
+
+</body>
+</html>
